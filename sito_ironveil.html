@@ -1,0 +1,185 @@
+import React, { useState } from "react";
+
+// Sito single-file React (Tailwind-ready)
+// Stile: medievale / pergamena
+// Nota: sostituisci i testi "Inserirai tu qua" con i contenuti reali.
+
+export default function SitoIronveil() {
+  const [tab, setTab] = useState("home");
+
+  const TabButton = ({ id, children }) => (
+    <button
+      onClick={() => setTab(id)}
+      className={`px-3 py-1 rounded-2xl text-sm font-medium border-2 border-gray-300/30 hover:border-gray-400 transition w-full md:w-auto ${
+        tab === id ? "bg-gray-300/40 shadow-inner" : "bg-transparent"
+      }`}
+      aria-pressed={tab === id}
+    >
+      {children}
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen flex items-start justify-center p-6 bg-[url('/pergamena-texture.png')] bg-cover bg-center" style={{backgroundColor: '#f3e7d6'}}>
+      <div className="w-full max-w-5xl">
+        {/* Tab grigia in alto */}
+        <header className="mb-6">
+          <div className="bg-gray-300/60 rounded-md px-4 py-2 text-center shadow-md">
+            <h1 className="text-2xl md:text-3xl font-black tracking-wider text-gray-900" style={{fontFamily: 'Cinzel, serif'}}>
+              Il Regno di Ironveil
+            </h1>
+          </div>
+
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-gray-300/50 rounded-md px-4 py-2 text-center" style={{fontFamily: 'Spectral, serif'}}>
+              <strong>Community di Discord</strong>
+            </div>
+            <div className="bg-gray-300/50 rounded-md px-4 py-2 text-center" style={{fontFamily: 'Spectral, serif'}}>
+              <strong>Server di Minecraft</strong>
+            </div>
+          </div>
+        </header>
+
+        {/* Titolo della pagina + bottoni per cambiare schede */}
+        <main className="bg-white/60 rounded-2xl p-6 shadow-lg" style={{backdropFilter: 'blur(2px)'}}>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h2 className="text-xl md:text-2xl font-semibold" style={{fontFamily: 'Cinzel, serif'}}>Titolo della Pagina</h2>
+              <p className="text-sm mt-1 italic" style={{fontFamily: 'EB Garamond, serif'}}>Sottotitolo antico e solenne</p>
+            </div>
+
+            <nav className="flex gap-2 md:gap-3 items-center">
+              <TabButton id="home">Home</TabButton>
+              <TabButton id="candidature-staff">Candidature Staff</TabButton>
+              <TabButton id="candidature-media">Candidature Media</TabButton>
+              <TabButton id="store">Store</TabButton>
+            </nav>
+          </div>
+
+          <div className="mt-6">
+            {tab === "home" && (
+              <section>
+                <h3 className="text-lg font-bold mb-3" style={{fontFamily: 'Cinzel, serif'}}>Benvenuti nel Regno</h3>
+                <p className="mb-4" style={{fontFamily: 'EB Garamond, serif'}}>
+                  Inserirai tu qua una breve presentazione del regno, la sua storia e le regole principali.
+                </p>
+
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-md border border-gray-200/50 bg-white/80">
+                    <label className="block text-sm font-medium mb-2">Breve descrizione</label>
+                    <textarea placeholder="Inserirai tu qua" className="w-full min-h-[100px] p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div className="p-4 rounded-md border border-gray-200/50 bg-white/80">
+                    <label className="block text-sm font-medium mb-2">Regole importanti</label>
+                    <textarea placeholder="Inserirai tu qua" className="w-full min-h-[100px] p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {tab === "candidature-staff" && (
+              <section>
+                <h3 className="text-lg font-bold mb-3" style={{fontFamily: 'Cinzel, serif'}}>Modulo: Candidature Staff</h3>
+                <p className="mb-4" style={{fontFamily: 'EB Garamond, serif'}}>Inserirai tu qua le istruzioni su come candidarsi.</p>
+
+                <form className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium">Nome (nick)</label>
+                    <input placeholder="Inserirai tu qua" className="mt-1 w-full p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium">Età</label>
+                    <input placeholder="Inserirai tu qua" className="mt-1 w-full p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium">Motivazione</label>
+                    <textarea placeholder="Inserirai tu qua" className="mt-1 w-full min-h-[120px] p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div className="flex justify-end">
+                    <button type="button" className="px-4 py-2 rounded-lg border font-semibold">Invia (simulato)</button>
+                  </div>
+                </form>
+              </section>
+            )}
+
+            {tab === "candidature-media" && (
+              <section>
+                <h3 className="text-lg font-bold mb-3" style={{fontFamily: 'Cinzel, serif'}}>Modulo: Candidature Media</h3>
+                <p className="mb-4" style={{fontFamily: 'EB Garamond, serif'}}>Inserirai tu qua i requisiti per il ruolo Media.</p>
+
+                <form className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium">Nick</label>
+                    <input placeholder="Inserirai tu qua" className="mt-1 w-full p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium">Portfolio / Link</label>
+                    <input placeholder="Inserirai tu qua" className="mt-1 w-full p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium">Esperienze</label>
+                    <textarea placeholder="Inserirai tu qua" className="mt-1 w-full min-h-[120px] p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div className="flex justify-end">
+                    <button type="button" className="px-4 py-2 rounded-lg border font-semibold">Invia (simulato)</button>
+                  </div>
+                </form>
+              </section>
+            )}
+
+            {tab === "store" && (
+              <section>
+                <h3 className="text-lg font-bold mb-3" style={{fontFamily: 'Cinzel, serif'}}>Negozio del Regno</h3>
+                <p className="mb-4" style={{fontFamily: 'EB Garamond, serif'}}>Inserirai tu qua i prodotti, prezzi e descrizioni.</p>
+
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-md border border-gray-200/50 bg-white/80">
+                    <h4 className="font-semibold">Artifatto d'Acciaio</h4>
+                    <p className="text-sm mb-2">Descrizione breve. Inserirai tu qua.</p>
+                    <label className="block text-sm">Prezzo</label>
+                    <input placeholder="Inserirai tu qua" className="mt-1 w-full p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+
+                  <div className="p-4 rounded-md border border-gray-200/50 bg-white/80">
+                    <h4 className="font-semibold">Pergamena Antica</h4>
+                    <p className="text-sm mb-2">Descrizione breve. Inserirai tu qua.</p>
+                    <label className="block text-sm">Prezzo</label>
+                    <input placeholder="Inserirai tu qua" className="mt-1 w-full p-2 rounded-md border-2 border-gray-200/60" />
+                  </div>
+                </div>
+              </section>
+            )}
+          </div>
+        </main>
+
+        <footer className="text-center mt-6 text-sm italic text-gray-700" style={{fontFamily: 'EB Garamond, serif'}}>
+          &copy; Il Regno di Ironveil — Anno della Corona: Inserirai tu qua
+        </footer>
+      </div>
+
+      {/* Stili aggiuntivi */}
+      <style jsx>{`
+        /* Effetto pergamena semplice - puoi sostituire con immagine texture */
+        :global(body) {
+          background-color: #f3e7d6;
+        }
+
+        /* Se vuoi una texture reale, crea un file /public/pergamena-texture.png e rimuovi questo commento */
+
+        /* Font consigliati (includili nella tua pagina HTML):
+           - Cinzel (titoli) https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap
+           - EB Garamond (testi) https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap
+           - Spectral (sottotitoli) https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&display=swap
+        */
+
+      `}</style>
+    </div>
+  );
+}
